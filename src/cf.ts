@@ -111,3 +111,18 @@ luckyInput.addEventListener('change', () =>
 
 // Set up the launch queue consumer to handle protocol-launched events.
 window.launchQueue.setConsumer(handleLaunch);
+
+
+const urlInput = document.getElementById("url") as HTMLInputElement;
+const goButton = document.getElementById("go");
+const frame = document.getElementById("cf") as any;
+
+goButton?.addEventListener("click", () => {
+  let url = urlInput.value.trim();
+
+  if (!/^https?:\/\//i.test(url)) {
+    url = "https://" + url;
+  }
+
+  frame.src = url;
+});
